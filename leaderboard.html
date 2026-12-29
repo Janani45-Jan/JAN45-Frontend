@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAN'45 | Global Leaderboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .board {
+            width: 90%;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.93);
+            text-align: center;
+            box-shadow: 0 10px 30px #ff80bf66;
+        }
+
+        .board h1 {
+            color: #d63384;
+        }
+
+        .podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 12px;
+            margin: 40px 0;
+        }
+
+        .winner {
+            flex: 1;
+            max-width: 220px;
+            padding: 20px 10px;
+            border-radius: 20px 20px 5px 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .first {
+            order: 2;
+            min-height: 190px;
+            background: linear-gradient(#fff3b0,#ffd700);
+            box-shadow: 0 0 20px #ffd70088;
+        }
+
+        .second {
+            order: 1;
+            min-height: 145px;
+            background: linear-gradient(#f5f5f5,#c0c0c0);
+        }
+
+        .third {
+            order: 3;
+            min-height: 115px;
+            background: linear-gradient(#ffe2cc,#cd7f32);
+        }
+
+        .medal {
+            font-size: 40px;
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 12px 0;
+            padding: 18px;
+            background: #fff0f7;
+            border-radius: 15px;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+
+        .player-info {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .player-info h3 {
+            margin: 0;
+            color: #d63384;
+        }
+
+        .player-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .score {
+            color: #8a2be2;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .board button {
+            background: linear-gradient(45deg,#ff69b4,#a855f7);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .board button:hover {
+            transform: scale(1.05);
+        }
+
+        @media(max-width:600px) {
+            .podium {
+                gap: 5px;
+            }
+
+            .winner {
+                font-size: 13px;
+                padding: 12px 5px;
+            }
+
+            .medal {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="sparkles"></div>
+
+<div class="board">
+
+    <h1>🏆 Global Leaderboard</h1>
+
+    <p>Every quiz • Every player • One leaderboard 💖</p>
+
+    <button onclick="loadLeaderboard()">
+        🔄 Refresh
+    </button>
+
+    <div class="podium" id="podium"></div>
+
+    <h2>🌟 All Players</h2>
+
+    <div id="leaderboardList">
+        Loading...
+    </div>
+
+    <button onclick="window.location.href='index.html'">
+        🏠 Home
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+const GLOBAL_API =
+    "http://localhost:8080/api/quizzes/leaderboard";
+
+function getScore(player) {
+    return player.score + "/" +
+        player.totalQuestions + " • " +
+        Number(player.percentage).toFixed(1) + "%";
+}
+
+function createWinner(player, index) {
+
+    const winner = document.createElement("div");
+
+    winner.className =
+        "winner " + ["first","second","third"][index];
+
+    const medal = document.createElement("div");
+    medal.className = "medal";
+    medal.textContent = ["🥇","🥈","🥉"][index];
+
+    const name = document.createElement("h3");
+    name.textContent = player.playerName;
+
+    const score = document.createElement("p");
+    score.textContent = getScore(player);
+
+    const creator = document.createElement("small");
+    creator.textContent = "Quiz by " + player.creatorName;
+
+    winner.append(medal,name,score,creator);
+
+    return winner;
+}
+
+async function loadLeaderboard() {
+
+    const podium = document.getElementById("podium");
+    const list = document.getElementById("leaderboardList");
+
+    podium.replaceChildren();
+    list.textContent = "Loading...";
+
+    try {
+
+        const response = await fetch(GLOBAL_API);
+
+        if (!response.ok) {
+            throw new Error("Loading failed");
+        }
+
+        const players = await response.json();
+
+        list.replaceChildren();
+
+        if (players.length === 0) {
+            list.textContent =
+                "No players yet. Be the first! 💖";
+            return;
+        }
+
+        players.slice(0,3).forEach((player,index) => {
+            podium.appendChild(
+                createWinner(player,index)
+            );
+        });
+
+        players.forEach((player,index) => {
+
+            const row = document.createElement("div");
+            row.className = "player-row";
+
+            const rank = document.createElement("h2");
+            rank.textContent = "#" + (index + 1);
+
+            const info = document.createElement("div");
+            info.className = "player-info";
+
+            const name = document.createElement("h3");
+            name.textContent = player.playerName;
+
+            const creator = document.createElement("p");
+            creator.textContent =
+                "Quiz by: " + player.creatorName;
+
+            const quiz = document.createElement("small");
+            quiz.textContent = "Quiz ID: " + player.quizId;
+
+            info.append(name,creator,quiz);
+
+            const score = document.createElement("div");
+            score.className = "score";
+            score.textContent = getScore(player);
+
+            row.append(rank,info,score);
+
+            list.appendChild(row);
+        });
+
+    } catch(error) {
+
+        list.textContent =
+            "Couldn't load scores. Check your backend.";
+
+    }
+}
+
+loadLeaderboard();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Quiz | JAN'45 💖</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        .play-card {
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 30px;
+            background: #ffffffdf;
+            border: 3px solid white;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px #9b4eaa35;
+            text-align: center;
+        }
+
+        .play-card h2 {
+            color: #a02075;
+            margin-bottom: 20px;
+        }
+
+        .play-card input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e8a4d1;
+            border-radius: 12px;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        .action-button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #ff287f, #bc42ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-track {
+            height: 13px;
+            background: #f4c9e4;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff287f, #bc42ff);
+            border-radius: 20px;
+            transition: width 0.4s;
+        }
+
+        #options {
+            display: grid;
+            gap: 13px;
+            margin: 25px 0;
+        }
+
+        .option-button {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e8a4d1;
+            border-radius: 15px;
+            background: white;
+            color: #642b70;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option-button:hover {
+            background: #ffe4f2;
+            transform: translateY(-2px);
+        }
+
+        .option-button.selected {
+            background: #ffd1e8;
+            border: 3px solid #e84b9a;
+        }
+
+        .question-label {
+            color: #ad3980;
+            font-weight: bold;
+        }
+        .result-score {
+            font-size: 38px;
+            font-weight: 900;
+            color: #d63384;
+            margin: 15px;
+        }
+
+        .review-item {
+            text-align: left;
+            background: white;
+            padding: 16px;
+            border-radius: 14px;
+            margin: 14px 0;
+            border-left: 6px solid #e84b9a;
+        }
+
+        .review-item.correct {
+            border-left-color: #22a06b;
+        }
+
+        .review-item.wrong {
+            border-left-color: #e84b4b;
+        }
+
+        .review-item p {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media(max-width: 600px) {
+            .play-card {
+                padding: 20px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="sparkles"></div>
+
+<nav>
+    <h2 class="logo">JAN'45 💖</h2>
+</nav>
+
+<main class="container">
+
+    <h1>Friendship Quiz 🎮</h1>
+    <p class="subtitle">Let's see how well you know your friend! 💗</p>
+
+    <section id="playerSection" class="play-card">
+        <h2>Ready for the Challenge? 🥰</h2>
+        <p>Enter your name to start playing!</p>
+
+        <input
+            type="text"
+            id="playerName"
+            placeholder="Enter your name"
+            maxlength="50"
+        >
+
+        <button class="action-button" id="startButton">
+            Start Quiz 🎉
+        </button>
+
+        <p id="loadMessage"></p>
+    </section>
+
+    <section id="quizSection" class="play-card hidden">
+
+        <h2 id="creatorTitle">Friendship Challenge 💖</h2>
+
+        <p id="questionNumber" class="question-label"></p>
+
+        <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <h2 id="questionText"></h2>
+
+        <div id="options"></div>
+
+        <div>
+            <button class="action-button" id="previousButton">
+                ← Previous
+            </button>
+
+            <button class="action-button" id="nextButton">
+                Next →
+            </button>
+        </div>
+
+    </section>
+
+    <section id="resultSection" class="play-card hidden">
+
+        <h2>Quiz Completed! 🎊</h2>
+
+        <div class="result-score" id="scoreText"></div>
+
+        <h3 id="percentageText"></h3>
+
+        <p id="resultMessage"></p>
+
+        <h2>Answer Review 💌</h2>
+
+        <div id="answerReview"></div>
+
+        <button class="action-button" id="leaderboardButton">
+            View Leaderboard 🏆
+        </button>
+
+        <button
+            class="action-button"
+            onclick="location.href='index.html'"
+        >
+            Home 🏠
+        </button>
+
+    </section>
+
+    <section id="leaderboardSection" class="play-card hidden">
+
+        <h2>Leaderboard 🏆</h2>
+
+        <div id="leaderboardList"></div>
+
+        <button class="action-button" id="backResultButton">
+            Back to Results
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    Made with 💖 for friendships | JAN'45
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+(() => {
+
+    const QUIZ_API_URL = "http://localhost:8080/api/quizzes";
+
+    // Read the quiz ID from the URL
+    const params = new URLSearchParams(window.location.search);
+    const quizId = params.get("id");
+
+    let questions = [];
+    let currentQuestion = 0;
+    let playerName = "";
+    let answers = [];
+    let finalResult = null;
+
+    const playerSection = document.getElementById("playerSection");
+    const quizSection = document.getElementById("quizSection");
+    const resultSection = document.getElementById("resultSection");
+    const leaderboardSection = document.getElementById("leaderboardSection");
+
+    const startButton = document.getElementById("startButton");
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
+
+    function showSection(section) {
+        playerSection.classList.add("hidden");
+        quizSection.classList.add("hidden");
+        resultSection.classList.add("hidden");
+        leaderboardSection.classList.add("hidden");
+
+        section.classList.remove("hidden");
+    }
+
+    // Check quiz link
+    if (!quizId || !/^\d+$/.test(quizId)) {
+        document.getElementById("loadMessage").textContent =
+            "Invalid quiz link. Please open the correct quiz link.";
+        startButton.disabled = true;
+    }
+
+    // START QUIZ
+
+    startButton.addEventListener("click", startQuiz);
+
+    async function startQuiz() {
+
+        playerName = document.getElementById("playerName").value.trim();
+
+        if (!playerName) {
+            alert("Please enter your name! 💖");
+            return;
+        }
+
+        if (!quizId || !/^\d+$/.test(quizId)) {
+            alert("Invalid quiz link!");
+            return;
+        }
+
+        startButton.disabled = true;
+        document.getElementById("loadMessage").textContent =
+            "Loading quiz... 💗";
+
+        try {
+
+            const response = await fetch(
+                QUIZ_API_URL + "/" + encodeURIComponent(quizId)
+            );
+
+            if (!response.ok) {
+                throw new Error("Quiz not found. Status: " + response.status);
+            }
+
+            const quizData = await response.json();
+
+            questions = quizData.questions;
+
+            if (typeof questions === "string") {
+                questions = JSON.parse(questions);
+            }
+
+            if (!Array.isArray(questions) || questions.length === 0) {
+                throw new Error("No questions available");
+            }
+
+            answers = new Array(questions.length).fill(null);
+
+            document.getElementById("creatorTitle").textContent =
+                "Created by " + (quizData.creatorName || "Friend") + " 💖";
+
+            currentQuestion = 0;
+
+            showSection(quizSection);
+            showQuestion();
+
+        } catch (error) {
+
+            console.error("Quiz loading error:", error);
+
+            alert("Unable to load quiz. Please check your backend and quiz ID.");
+
+        } finally {
+
+            startButton.disabled = false;
+            document.getElementById("loadMessage").textContent = "";
+
+        }
+    }
+
+    // DISPLAY QUESTION
+
+    function showQuestion() {
+
+        const question = questions[currentQuestion];
+
+        document.getElementById("questionNumber").textContent =
+            "Question " + (currentQuestion + 1) +
+            " of " + questions.length;
+
+        document.getElementById("questionText").textContent =
+            question.question;
+
+        document.getElementById("progressFill").style.width =
+            ((currentQuestion + 1) / questions.length * 100) + "%";
+
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+
+        question.options.forEach((option, index) => {
+
+            const button = document.createElement("button");
+
+            button.className = "option-button";
+            button.textContent =
+                String.fromCharCode(65 + index) + ". " + option;
+
+            button.type = "button";
+
+            if (answers[currentQuestion] === index) {
+                button.classList.add("selected");
+            }
+
+            button.addEventListener("click", () => {
+
+                answers[currentQuestion] = index;
+
+                Array.from(optionsDiv.children).forEach(item => {
+                    item.classList.remove("selected");
+                });
+
+                button.classList.add("selected");
+
+            });
+
+            optionsDiv.appendChild(button);
+
+        });
+
+        previousButton.disabled = currentQuestion === 0;
+
+        nextButton.textContent =
+            currentQuestion === questions.length - 1
+                ? "Finish Quiz 🎉"
+                : "Next →";
+    }
+
+    // NEXT QUESTION
+
+    nextButton.addEventListener("click", () => {
+
+        if (answers[currentQuestion] === null) {
+            alert("Please select an answer! 💖");
+            return;
+        }
+
+        if (currentQuestion === questions.length - 1) {
+            submitQuiz();
+        } else {
+            currentQuestion++;
+            showQuestion();
+        }
+
+    });
+
+    // PREVIOUS QUESTION
+
+    previousButton.addEventListener("click", () => {
+
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            showQuestion();
+        }
+
+    });
+
+    // SUBMIT QUIZ
+
+    async function submitQuiz() {
+
+        nextButton.disabled = true;
+        previousButton.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                QUIZ_API_URL + "/" + encodeURIComponent(quizId) + "/submit",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        playerName: playerName,
+                        answers: answers
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to submit quiz");
+            }
+
+            finalResult = await response.json();
+
+            showResult();
+
+        } catch (error) {
+
+            console.error("Submit error:", error);
+
+            alert("Unable to submit your answers. Please try again.");
+
+            nextButton.disabled = false;
+            previousButton.disabled = false;
+
+        }
+
+    }
+
+    // DISPLAY RESULT
+
+    function showResult() {
+
+        showSection(resultSection);
+
+        document.getElementById("scoreText").textContent =
+            finalResult.score + " / " + finalResult.totalQuestions;
+
+        document.getElementById("percentageText").textContent =
+            finalResult.percentage + "% Score";
+
+        let message = "Good try! Keep learning about your friend! 💗";
+
+        if (finalResult.percentage === 100) {
+            message = "Perfect Score! You know your friend amazingly well! 🏆💖";
+        } else if (finalResult.percentage >= 75) {
+            message = "Amazing! You know your friend really well! 🥰";
+        } else if (finalResult.percentage >= 50) {
+            message = "Great effort! You're getting there! 💕";
+        }
+
+        document.getElementById("resultMessage").textContent = message;
+
+        const review = document.getElementById("answerReview");
+        review.innerHTML = "";
+
+        finalResult.details.forEach((item, index) => {
+
+            const div = document.createElement("div");
+
+            div.className = "review-item " +
+                (item.correct ? "correct" : "wrong");
+
+            const heading = document.createElement("h3");
+            heading.textContent = (index + 1) + ". " + item.question;
+
+            const selected = document.createElement("p");
+            selected.textContent = "Your answer: " + item.selectedAnswer;
+
+            const correct = document.createElement("p");
+            correct.textContent = "Correct answer: " + item.correctAnswer;
+
+            const status = document.createElement("p");
+            status.textContent = item.correct ? "Correct! ✓" : "Incorrect ✗";
+
+            div.append(heading, selected, correct, status);
+            review.appendChild(div);
+
+        });
+
+    }
+
+    // LEADERBOARD
+
+    document.getElementById("leaderboardButton")
+        .addEventListener("click", loadLeaderboard);
+
+    async function loadLeaderboard() {
+
+        showSection(leaderboardSection);
+
+        const list = document.getElementById("leaderboardList");
+        list.textContent = "Loading leaderboard...";
+
+        try {
+
+            const response = await fetch(
+                QUIZ_API_URL + "/" + encodeURIComponent(quizId) + "/leaderboard"
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load leaderboard");
+            }
+
+            const players = await response.json();
+
+            list.innerHTML = "";
+
+            if (players.length === 0) {
+                list.textContent = "No players yet. Be the first! 💖";
+                return;
+            }
+
+            players.forEach((player, index) => {
+
+                const div = document.createElement("div");
+                div.className = "review-item";
+
+                const heading = document.createElement("h3");
+                heading.textContent =
+                    (["🥇", "🥈", "🥉"][index] || "🏅") +
+                    " " + player.playerName;
+
+                const score = document.createElement("p");
+                score.textContent =
+                    player.score + " / " + player.totalQuestions +
+                    " — " + player.percentage + "%";
+
+                div.append(heading, score);
+                list.appendChild(div);
+
+            });
+
+        } catch (error) {
+
+            console.error("Leaderboard error:", error);
+            list.textContent = "Unable to load leaderboard.";
+
+        }
+
+    }
+
+    document.getElementById("backResultButton")
+        .addEventListener("click", () => {
+            showSection(resultSection);
+        });
+
+})();
+</script>
+
+</body>
+</html>

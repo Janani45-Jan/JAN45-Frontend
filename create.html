@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Quiz | JAN'45</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="sparkles"></div>
+
+    <nav>
+
+        <h2 class="logo">JAN'45 💖</h2>
+
+        <a href="index.html" class="back-link">
+            ← Home
+        </a>
+
+    </nav>
+
+    <main class="builder">
+
+        <h1>Let's Create Your Quiz 🥰</h1>
+
+        <p>Make your own friendship challenge! ✨</p>
+
+        <div class="quiz-card">
+
+            <label>Your Name 💖</label>
+
+            <input
+                type="text"
+                id="creatorName"
+                placeholder="Enter your name"
+                maxlength="50"
+            >
+
+            <label>Question 📝</label>
+
+            <input
+                type="text"
+                id="question"
+                placeholder="Example: What is my favourite colour?"
+                maxlength="200"
+            >
+
+            <label>Four Options 🌈</label>
+
+            <input type="text" id="option1" placeholder="Option A">
+
+            <input type="text" id="option2" placeholder="Option B">
+
+            <input type="text" id="option3" placeholder="Option C">
+
+            <input type="text" id="option4" placeholder="Option D">
+
+            <label>Correct Answer 🎯</label>
+
+            <select id="correctAnswer">
+
+                <option value="">Select correct answer</option>
+
+                <option value="0">Option A</option>
+
+                <option value="1">Option B</option>
+
+                <option value="2">Option C</option>
+
+                <option value="3">Option D</option>
+
+            </select>
+
+            <button id="addQuestion">
+                Add Question ➕
+            </button>
+
+        </div>
+
+        <div class="quiz-card">
+
+            <h2>My Questions 💜</h2>
+
+            <p id="counter">Total Questions: 0</p>
+
+            <div id="questionList"></div>
+
+            <button id="finishQuiz">
+                Finish My Quiz 🎉
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

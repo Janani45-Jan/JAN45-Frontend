@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Quizzes | JAN'45</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.dashboard {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.dashboard-heading h1 {
+    font-size: clamp(35px, 5vw, 55px);
+}
+
+.dashboard-heading p {
+    margin-top: 15px;
+}
+
+.dashboard-summary {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.summary-box {
+    min-width: 180px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 20px;
+    background: #ffffffd9;
+    border: 2px solid white;
+    box-shadow: 0 8px 20px #9b4eaa35;
+}
+
+.summary-box h2 {
+    color: #ad278b;
+    font-size: 32px;
+}
+
+.summary-box p {
+    color: #642b70;
+    font-weight: bold;
+}
+
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.quiz-card {
+    padding: 25px;
+    border-radius: 24px;
+    background: #ffffffdf;
+    border: 2px solid white;
+    box-shadow: 0 8px 25px #9b4eaa35;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.quiz-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 30px #9b4eaa55;
+}
+
+.quiz-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.quiz-card h2 {
+    color: #a02075;
+    font-size: 23px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.quiz-id {
+    color: #8c4799;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.quiz-stats {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.quiz-stat {
+    flex: 1;
+    padding: 13px 5px;
+    border-radius: 14px;
+    background: #fce6f5;
+}
+
+.quiz-stat strong {
+    display: block;
+    color: #a02075;
+    font-size: 23px;
+}
+
+.quiz-stat span {
+    color: #642b70;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.quiz-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.quiz-actions button {
+    padding: 12px;
+    border: 2px solid white;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff287f, #bc42ff);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quiz-actions button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 5px 15px #bc42ff66;
+}
+
+.quiz-actions .copy-button {
+    background: linear-gradient(90deg, #397cff, #8e60ff);
+}
+
+.quiz-actions .delete-button {
+    background: linear-gradient(90deg, #df4773, #a02075);
+}
+
+.dashboard-main-button {
+    display: block;
+    margin: 25px auto;
+    padding: 14px 28px;
+    border: 2px solid white;
+    border-radius: 35px;
+    background: linear-gradient(90deg, #ff287f, #bc42ff, #397cff);
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #9b4eaa35;
+    transition: 0.3s;
+}
+
+.dashboard-main-button:hover {
+    transform: translateY(-3px);
+}
+
+.dashboard-message {
+    text-align: center;
+    padding: 35px;
+    color: #84236c;
+    font-weight: bold;
+    background: #ffffffb8;
+    border-radius: 20px;
+}
+
+@media(max-width: 600px) {
+    .dashboard {
+        padding: 20px 14px;
+    }
+
+    .quiz-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-box {
+        min-width: 135px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sparkles"></div>
+
+<nav>
+    <h2 class="logo">JAN'45 💖</h2>
+    <a href="index.html" class="back-link">← Home</a>
+</nav>
+
+<main class="dashboard">
+
+    <div class="dashboard-heading">
+        <h1>My Quizzes 💌</h1>
+        <p class="subtitle">Your Friendship Quiz Collection ✨</p>
+    </div>
+
+    <div class="dashboard-summary">
+
+        <div class="summary-box">
+            <h2 id="totalQuizzes">0</h2>
+            <p>Total Quizzes 💖</p>
+        </div>
+
+        <div class="summary-box">
+            <h2 id="totalQuestions">0</h2>
+            <p>Total Questions 📝</p>
+        </div>
+
+        <div class="summary-box">
+            <h2 id="totalPlayers">0</h2>
+            <p>Total Attempts 🏆</p>
+        </div>
+
+    </div>
+
+    <button class="dashboard-main-button" id="refreshButton">
+        🔄 Refresh My Quizzes
+    </button>
+
+    <div id="quizList">
+        <p class="dashboard-message">Loading your quizzes... 💗</p>
+    </div>
+
+    <button class="dashboard-main-button"
+        onclick="location.href='create.html'">
+        ➕ Create New Quiz
+    </button>
+
+    <button class="dashboard-main-button"
+        onclick="location.href='leaderboard.html'">
+        🏆 Global Leaderboard
+    </button>
+
+</main>
+
+<footer>
+    Made with 💖 for friendships | JAN'45
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+(() => {
+
+    const API = "http://localhost:8080/api/quizzes";
+
+    const quizList = document.getElementById("quizList");
+
+    function getQuestions(quiz) {
+        try {
+            if (Array.isArray(quiz.questions)) {
+                return quiz.questions;
+            }
+
+            if (typeof quiz.questions === "string") {
+                return JSON.parse(quiz.questions);
+            }
+
+            return [];
+        } catch (error) {
+            console.error("Question parsing error:", error);
+            return [];
+        }
+    }
+
+    async function getPlayerCount(quizId) {
+        try {
+            const response = await fetch(
+                API + "/" + quizId + "/leaderboard"
+            );
+
+            if (!response.ok) return 0;
+
+            const results = await response.json();
+
+            return Array.isArray(results) ? results.length : 0;
+
+        } catch (error) {
+            console.error("Player count error:", error);
+            return 0;
+        }
+    }
+
+    async function loadQuizzes() {
+
+        quizList.innerHTML =
+            '<p class="dashboard-message">Loading quizzes... 💗</p>';
+
+        try {
+
+            const response = await fetch(API);
+
+            if (!response.ok) {
+                throw new Error("Backend error: " + response.status);
+            }
+
+            const quizzes = await response.json();
+
+            if (!Array.isArray(quizzes)) {
+                throw new Error("Invalid quiz data");
+            }
+
+            quizList.innerHTML = "";
+
+            let questionTotal = 0;
+            let playerTotal = 0;
+
+            const grid = document.createElement("div");
+            grid.className = "quiz-grid";
+
+            if (quizzes.length === 0) {
+
+                quizList.innerHTML =
+                    '<p class="dashboard-message">No quizzes yet! Create your first friendship quiz. 💖</p>';
+
+                document.getElementById("totalQuizzes").textContent = 0;
+                document.getElementById("totalQuestions").textContent = 0;
+                document.getElementById("totalPlayers").textContent = 0;
+
+                return;
+            }
+
+            const playerCounts = await Promise.all(
+                quizzes.map(quiz => getPlayerCount(quiz.id))
+            );
+
+            quizzes.forEach((quiz, index) => {
+
+                const questions = getQuestions(quiz);
+                const players = playerCounts[index];
+
+                questionTotal += questions.length;
+                playerTotal += players;
+
+                const card = document.createElement("div");
+                card.className = "quiz-card";
+
+                const icon = document.createElement("div");
+                icon.className = "quiz-icon";
+                icon.textContent = "💖";
+
+                const heading = document.createElement("h2");
+                heading.textContent =
+                    (quiz.creatorName || "Friend") + "'s Quiz";
+
+                const id = document.createElement("p");
+                id.className = "quiz-id";
+                id.textContent = "Quiz ID: " + quiz.id;
+
+                const stats = document.createElement("div");
+                stats.className = "quiz-stats";
+
+                const questionStat = document.createElement("div");
+                questionStat.className = "quiz-stat";
+                questionStat.innerHTML =
+                    "<strong>" + questions.length +
+                    "</strong><span>Questions 📝</span>";
+
+                const playerStat = document.createElement("div");
+                playerStat.className = "quiz-stat";
+                playerStat.innerHTML =
+                    "<strong>" + players +
+                    "</strong><span>Attempts 🏆</span>";
+
+                stats.append(questionStat, playerStat);
+
+                const actions = document.createElement("div");
+                actions.className = "quiz-actions";
+
+                const link =
+                    window.location.origin +
+                    "/quiz.html?id=" + quiz.id;
+
+                const openButton = document.createElement("button");
+                openButton.textContent = "🎮 Open Quiz";
+
+                openButton.onclick = () => {
+                    window.location.href = link;
+                };
+
+                const copyButton = document.createElement("button");
+                copyButton.textContent = "📋 Copy Quiz Link";
+                copyButton.className = "copy-button";
+
+                copyButton.onclick = async () => {
+                    try {
+                        await navigator.clipboard.writeText(link);
+                        alert("Quiz link copied! 💖");
+                    } catch (error) {
+                        prompt("Copy your quiz link:", link);
+                    }
+                };
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "🗑️ Delete Quiz";
+                deleteButton.className = "delete-button";
+
+                deleteButton.onclick = async () => {
+
+                    if (!confirm(
+                        "Are you sure you want to delete this quiz?"
+                    )) return;
+
+                    try {
+
+                        const deleteResponse = await fetch(
+                            API + "/" + quiz.id,
+                            { method: "DELETE" }
+                        );
+
+                        if (!deleteResponse.ok) {
+                            throw new Error("Delete failed");
+                        }
+
+                        alert("Quiz deleted successfully! 💗");
+                        loadQuizzes();
+
+                    } catch (error) {
+                        console.error(error);
+                        alert("Unable to delete quiz.");
+                    }
+                };
+
+                actions.append(
+                    openButton,
+                    copyButton,
+                    deleteButton
+                );
+
+                card.append(
+                    icon,
+                    heading,
+                    id,
+                    stats,
+                    actions
+                );
+
+                grid.appendChild(card);
+
+            });
+
+            quizList.appendChild(grid);
+
+            document.getElementById("totalQuizzes").textContent =
+                quizzes.length;
+
+            document.getElementById("totalQuestions").textContent =
+                questionTotal;
+
+            document.getElementById("totalPlayers").textContent =
+                playerTotal;
+
+        } catch (error) {
+
+            console.error("Dashboard error:", error);
+
+            quizList.innerHTML =
+                '<div class="dashboard-message">' +
+                '<h3>Unable to load quizzes 😢</h3>' +
+                '<p>' + error.message + '</p>' +
+                '<p>Check whether your Spring Boot backend is running.</p>' +
+                '</div>';
+
+        }
+    }
+
+    document.getElementById("refreshButton")
+        .addEventListener("click", loadQuizzes);
+
+    loadQuizzes();
+
+})();
+</script>
+
+</body>
+</html>
