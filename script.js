@@ -81,7 +81,7 @@ if (createBtn) {
 ================================= */
 
 const API_URL =
-    "http://localhost:8080/api/quizzes";
+    "https://jan45-backend.onrender.com/api/quizzes";
 
 let questions = [];
 
